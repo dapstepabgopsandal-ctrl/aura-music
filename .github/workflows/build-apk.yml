@@ -1,0 +1,73 @@
+name: Build AURA Android APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      server_url:
+        description: 'Адрес вашего облачного сервера AURA (например https://aura-music-server.onrender.com)'
+        required: false
+        default: ''
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Inject default server URL (if provided)
+        env:
+          INPUT_SERVER_URL: ${{ github.event.inputs.server_url }}
+        run: |
+          if [ -n "$INPUT_SERVER_URL" ]; then
+            CLEAN_URL="${INPUT_SERVER_URL%/}"
+            python3 -c "
+          p = 'static/index.html'
+          s = open(p, encoding='utf-8').read()
+          s = s.replace(\"'__AURA_DEFAULT_SERVER_URL__'.replace('__AURA_DEFAULT_SERVER_URL__', '')\", repr('$CLEAN_URL'))
+          open(p, 'w', encoding='utf-8').write(s)
+          "
+            echo "Baked server URL: $CLEAN_URL"
+          fi
+
+      - name: Install Capacitor dependencies
+        run: npm install
+
+      - name: Add Android platform & sync
+        run: |
+          npx cap add android
+          python3 -c "
+          p = 'android/app/src/main/AndroidManifest.xml'
+          s = open(p, encoding='utf-8').read()
+          if 'usesCleartextTraffic' not in s:
+              s = s.replace('<application', '<application android:usesCleartextTraffic=\"true\"', 1)
+          open(p, 'w', encoding='utf-8').write(s)
+          "
+          npx cap sync android
+
+      - name: Compile Android APK (Gradle)
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../AURA.apk
+
+      - name: Upload AURA.apk
+        uses: actions/upload-artifact@v4
+        with:
+          name: AURA-Android-APK
+          path: AURA.apk
