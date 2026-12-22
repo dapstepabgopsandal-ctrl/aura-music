@@ -1,0 +1,18 @@
+{
+  "name": "AURA — Музыкальный плеер",
+  "short_name": "AURA",
+  "description": "Полнотрековый музыкальный плеер с офлайн-режимом и Hi-Fi эквалайзером",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050507",
+  "theme_color": "#050507",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2308080C'/%3E%3Ccircle cx='256' cy='256' r='164' fill='none' stroke='%23E4E4E7' stroke-opacity='0.22' stroke-width='14'/%3E%3Ccircle cx='256' cy='256' r='108' fill='none' stroke='%2310F5A0' stroke-width='18' stroke-linecap='round' stroke-dasharray='480 180'/%3E%3Ccircle cx='256' cy='256' r='36' fill='%23FFFFFF'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
