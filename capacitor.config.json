@@ -1,0 +1,12 @@
+{
+  "appId": "com.aura.music",
+  "appName": "AURA",
+  "webDir": "static",
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#050507"
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

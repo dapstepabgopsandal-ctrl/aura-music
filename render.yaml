@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: aura-music-server
+    runtime: docker
+    plan: free
+    autoDeploy: true
